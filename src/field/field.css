@@ -1,0 +1,18 @@
+/* Soft warm and cool light behind the points: this is what the glass refracts. */
+.field { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: var(--bg); }
+.field::before, .field::after {
+  content: ""; position: absolute; border-radius: 50%;
+  animation: field-light 26s var(--ease-in-out) infinite alternate;
+}
+.field::before {
+  width: 78vmax; height: 62vmax; top: -22vmax; right: -20vmax;
+  background: radial-gradient(closest-side, var(--light-cool), transparent);
+}
+.field::after {
+  width: 74vmax; height: 56vmax; bottom: -26vmax; left: 16vw; animation-direction: alternate-reverse;
+  background: radial-gradient(closest-side, var(--light-warm), transparent);
+}
+@keyframes field-light { from { transform: translate(-5vmax, -2vmax); } to { transform: translate(5vmax, 5vmax); } }
+[data-motion="reduced"] .field::before, [data-motion="reduced"] .field::after { animation: none; }
+/* The large viewport unit keeps the canvas still while phone toolbars collapse. */
+.field canvas { position: absolute; z-index: 1; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; }

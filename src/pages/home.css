@@ -1,0 +1,115 @@
+/* Hero */
+.home-hero {
+  display: flex; flex-direction: column; gap: 2rem;
+  /* Capped so a tall, vertical monitor does not stretch the first screen apart. */
+  min-height: min(100vh, 58rem); min-height: min(100svh, 58rem);
+  padding-top: calc(var(--nav-h) + 1.5rem); padding-bottom: 1.75rem;
+}
+.home-intro { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.home-title { width: 100%; }
+.home-title > span { display: block; }
+.home-role { margin-top: 0.42em; letter-spacing: -0.035em; font-size: clamp(1.7rem, 1.1rem + 2.1vw, 3rem); line-height: 1.05; }
+.home-headline { max-width: 34ch; margin-top: 1.125rem; font-size: clamp(1.2rem, 1.1rem + 0.55vw, 1.5rem); line-height: 1.42; }
+.home-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.875rem; }
+
+/* The one entrance on the site: five beats, once per visit to the page. */
+.home-enter { animation: home-enter 620ms var(--ease-out) backwards; }
+.home-role.home-enter { animation-delay: 70ms; }
+.home-headline.home-enter { animation-delay: 140ms; }
+.home-actions.home-enter { animation-delay: 210ms; }
+.search.home-enter { animation-delay: 280ms; }
+@keyframes home-enter { from { opacity: 0; transform: translateY(1.125rem); } }
+@keyframes home-enter-still { from { opacity: 0; } }
+[data-motion="reduced"] .home-enter { animation-name: home-enter-still; animation-duration: 220ms; animation-delay: 0ms; }
+
+/* Sections share one gap instead of stacking two paddings. */
+.home-next { padding-top: clamp(1rem, 3vw, 2.5rem); }
+
+/* Projects */
+.home-heading { font-size: var(--step-3); max-width: 16ch; }
+.home-lead {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(1.75rem, 5vw, 4.5rem); align-items: center;
+  margin-top: clamp(2rem, 4vw, 3.25rem); padding: clamp(1.5rem, 4.4vw, 3.75rem);
+}
+.home-lead-text { display: grid; gap: 1rem; }
+.home-lead-title { font-size: clamp(1.75rem, 1.3rem + 1.9vw, 2.9rem); line-height: 1.05; }
+.home-cover { text-decoration: none; }
+.home-cover::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-l); }
+.home-cover:focus-visible { outline: none; }
+.home-cover:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 0.25rem; }
+.home-lead, .home-small { transition: border-color var(--t-ui) ease; }
+
+.home-flow { display: grid; gap: 2.125rem; }
+.home-flow-step { position: relative; }
+.home-flow-step:not(.home-flow-split), .home-flow-split > div {
+  display: grid; align-content: start; gap: 2px; padding: 0.875rem 1.125rem; border: 1px solid var(--line); border-radius: var(--r-m);
+  background: color-mix(in srgb, var(--bg) 42%, transparent); line-height: 1.35;
+}
+.home-flow strong { font-weight: 560; }
+.home-flow span { color: var(--muted); font-size: var(--step--1); }
+.home-flow-split { display: grid; grid-template-columns: 1.35fr 1fr; gap: 0.75rem; }
+.home-flow-split > .home-flow-fallback { border-style: dashed; border-color: color-mix(in srgb, var(--muted) 60%, transparent); }
+.home-flow-step + .home-flow-step::before {
+  content: ""; position: absolute; top: -2.125rem; left: 2.125rem; width: 2px; height: 2.125rem; background: var(--point);
+}
+
+.home-pair { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 1.25rem; margin-top: 1.25rem; }
+.home-small { display: flex; flex-direction: column; gap: 0.75rem; padding: clamp(1.375rem, 2.6vw, 2.125rem); }
+.home-small p { color: var(--muted); }
+.home-sketch { width: 100%; height: auto; overflow: visible; margin-bottom: 0.5rem; }
+.home-sketch path, .home-sketch circle { vector-effect: non-scaling-stroke; }
+.home-sketch-line { fill: none; stroke: var(--point); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.home-sketch-next { stroke-dasharray: 3 7; }
+.home-sketch-band { fill: var(--point); opacity: 0.13; }
+.home-sketch-dot { fill: none; stroke: var(--ink); stroke-width: 2; }
+.home-more { margin-top: 1.75rem; }
+
+/* Topics: one column, so the field stays visible beside it. */
+.home-topics-help { margin-top: 0.875rem; }
+.home-topics { max-width: 41.25rem; margin-top: clamp(1.75rem, 3.4vw, 2.75rem); }
+.home-topic { display: grid; grid-template-columns: 13.75rem minmax(0, 1fr); gap: 0.25rem 1.75rem; padding-block: 1.25rem; border-top: 1px solid var(--line); }
+.home-topic-name {
+  position: relative; min-height: 2.75rem; margin-top: -0.5rem; padding: 0; border: 0; background: none; cursor: pointer; text-align: left;
+  font-size: var(--step-1); font-weight: 560; letter-spacing: -0.015em; line-height: 1.2;
+  transition: transform var(--t-ui) var(--ease-out);
+}
+.home-topic-terms { color: var(--muted); transition: color var(--t-ui) ease; }
+.home-topic[data-active="true"] .home-topic-terms { color: var(--accent); }
+
+.home-close { display: grid; justify-items: start; gap: 1.125rem; padding-bottom: calc(var(--section) * 1.2); }
+.home-close h2 { font-size: var(--step-3); max-width: 15ch; }
+.home-close .btn { margin-top: 0.75rem; }
+
+@media (hover: hover) and (pointer: fine) {
+  .home-lead:hover, .home-small:hover { border-color: var(--point); }
+  .home-topic[data-active="true"] .home-topic-name { transform: translateX(0.5rem); }
+}
+[data-motion="reduced"] .home-topic .home-topic-name { transform: none; }
+
+@media (max-width: 860px) {
+  .home-lead, .home-pair { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 700px) {
+  /* The field gathers above the name on phones. */
+  .home-intro { justify-content: flex-end; }
+  .home-hero { padding-top: calc(var(--nav-h) + 22svh); }
+  .home-headline { max-width: 30ch; margin-top: 0.75rem; }
+  .home-actions { margin-top: 1.375rem; }
+  .home-topic { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 360px) { .home-actions .btn { padding-inline: 1.125rem; } }
+@media (max-height: 500px) and (orientation: landscape) {
+  .home-hero { gap: 1.25rem; padding-top: calc(var(--nav-h) + 0.75rem); }
+  .home-intro { justify-content: center; }
+  .home-role { font-size: 1.5rem; }
+  .home-headline { margin-top: 0.625rem; font-size: 1.125rem; }
+  .home-actions { margin-top: 1rem; }
+}
+/* Short laptop screens: tighten the first screen so the search stays whole. */
+@media (min-width: 900px) and (min-height: 501px) and (max-height: 820px) {
+  .home-hero { gap: 1rem; padding-top: calc(var(--nav-h) + 0.5rem); padding-bottom: 1rem; }
+  .home-title .name { font-size: clamp(3.1rem, 13.5vh, 6.5rem); }
+  .home-role { font-size: 1.75rem; }
+  .home-headline { margin-top: 0.75rem; font-size: 1.25rem; }
+  .home-actions { margin-top: 1.125rem; }
+}

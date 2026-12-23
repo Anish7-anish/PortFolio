@@ -1,0 +1,38 @@
+.about-title { max-width: 11ch; font-size: clamp(2.6rem, 1.4rem + 5.2vw, 5.75rem); line-height: 0.98; letter-spacing: -0.035em; }
+.about-story { display: grid; gap: 1.1em; max-width: 33.75rem; margin-top: clamp(2rem, 4.4vw, 3.75rem); }
+.about-opening { font-size: var(--step-1); line-height: 1.45; }
+
+/* The portrait looks over the top edge of the panel. */
+.about-tools-section { padding-top: clamp(4rem, 9vw, 7.5rem); }
+.about-tools-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; padding-inline: clamp(1.25rem, 3.4vw, 2.75rem); }
+.about-tools-head h2 { padding-bottom: 1.75rem; font-size: var(--step-3); }
+/* The artwork is cut by a circle; trimming its base gives the shoulders a flat edge to rest on the panel. */
+.about-avatar { --w: clamp(7.5rem, 16vw, 12.5rem); flex: none; width: var(--w); height: calc(var(--w) * 1.092); margin-bottom: calc(var(--w) * -0.2); clip-path: inset(0 0 calc(var(--w) * 0.2) 0); }
+.about-avatar [fill="#293347" i] { fill: color-mix(in srgb, var(--point) 72%, var(--bg)); }
+.about-avatar [fill="#8a4ca8" i], .about-avatar [fill="#972dc2" i] { fill: none; }
+.about-tools { padding: clamp(0.5rem, 1.6vw, 1.25rem) clamp(1.25rem, 3.4vw, 2.75rem); }
+.about-tools dl { margin: 0; }
+.about-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem 1.75rem; padding-block: 1.125rem; }
+.about-row + .about-row { border-top: 1px solid var(--line); }
+.about-row dt { width: 11.875rem; font-weight: 560; }
+.about-row dd { display: inline-flex; align-items: center; gap: 0.5625rem; }
+.about-row svg { flex: none; width: 1.25rem; height: 1.25rem; color: var(--point); }
+
+.about-end { display: grid; gap: clamp(3.5rem, 8vw, 6.875rem); }
+.about-quote { max-width: 52.5rem; }
+.about-quote blockquote { margin: 0; }
+.about-quote p { max-width: 20ch; font-size: clamp(1.8rem, 1.2rem + 2.6vw, 3.4rem); font-weight: 300; line-height: 1.14; letter-spacing: -0.02em; text-wrap: balance; }
+.about-quote figcaption { margin-top: 1.125rem; color: var(--muted); }
+.about-facts { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 2.25rem 3rem; max-width: 47.5rem; }
+.about-facts h2 { margin-bottom: 0.75rem; font-size: var(--step-1); }
+.about-facts strong { font-weight: 560; }
+
+@media (max-width: 700px) {
+  .about-row { gap: 0.375rem 1.25rem; }
+  .about-row dt { width: 100%; }
+  .about-tools-head { gap: 0.75rem; padding-inline: 0 0.75rem; }
+  .about-tools-head h2 { padding-bottom: 1.25rem; }
+  .about-facts { grid-template-columns: minmax(0, 1fr); }
+}
+.about-facts p + p { margin-top: 1.125rem; }
+@media (max-height: 500px) and (orientation: landscape) { .about-title { font-size: 2.9rem; } }

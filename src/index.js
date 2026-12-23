@@ -1,46 +1,28 @@
-import React, { useMemo, useState, useEffect } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import ReactDOM from "react-dom";
-import { CssBaseline, ThemeProvider } from "@mui/material";
-import "./index.css";
+import "./styles/tokens.css";
+import "./styles/base.css";
 import App from "./App";
-import reportWebVitals from "./reportWebVitals";
-import getTheme from "./theme";
 import ColorModeContext from "./ColorModeContext";
 
 function Root() {
-  const [mode, setMode] = useState("light");
-
+  const [mode, setMode] = useState(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
   const colorMode = useMemo(
-    () => ({
-      mode,
-      toggleColorMode: () => {
-        setMode((prevMode) => (prevMode === "light" ? "dark" : "light"));
-      },
-    }),
+    () => ({ mode, toggleColorMode: () => {
+      const next = mode === "dark" ? "light" : "dark";
+      setMode(next);
+      try { localStorage.setItem("color-theme", next); } catch (error) { /* storage can be blocked */ }
+    } }),
     [mode]
   );
-
-  const theme = useMemo(() => getTheme(mode), [mode]);
-
   useEffect(() => {
-    document.documentElement.setAttribute("data-theme", mode);
+    document.documentElement.dataset.theme = mode;
   }, [mode]);
-
   return (
     <ColorModeContext.Provider value={colorMode}>
-      <ThemeProvider theme={theme}>
-        <CssBaseline />
-        <App />
-      </ThemeProvider>
+      <App />
     </ColorModeContext.Provider>
   );
 }
 
-ReactDOM.render(
-  <React.StrictMode>
-    <Root />
-  </React.StrictMode>,
-  document.getElementById("root")
-);
-
-reportWebVitals();
+ReactDOM.render(<React.StrictMode><Root /></React.StrictMode>, document.getElementById("root"));

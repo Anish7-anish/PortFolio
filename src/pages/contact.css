@@ -1,0 +1,77 @@
+.contact-page {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2.5rem, 6vw, 5.5rem);
+  align-items: start; padding-bottom: var(--section);
+}
+/* As tall as the form before it is submitted: the email address lines up with the
+   form's last row, and stays put when the form grows afterwards. */
+.contact-intro { display: flex; flex-direction: column; min-height: calc(29.625rem + 2 * clamp(1.25rem, 2.6vw, 2.25rem)); }
+.contact-lede { margin-top: 1.5rem; max-width: 40ch; }
+.contact-direct { margin-top: auto; padding-top: 3rem; }
+.contact-email {
+  display: inline-flex; align-items: center; min-height: 2.75rem; font-size: min(2.9vw, 2.2rem); font-weight: 560;
+  letter-spacing: -0.025em; line-height: 1.3; overflow-wrap: anywhere;
+  text-decoration-color: var(--point); text-decoration-thickness: 2px;
+  transition: color var(--t-ui) ease;
+}
+.contact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; margin-top: 1.25rem; }
+.contact-link { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 500; }
+/* Both labels share one cell so the button never changes width. */
+.contact-copy-label { display: grid; justify-items: start; }
+.contact-copy-label > span { grid-area: 1 / 1; }
+.contact-copy-off { visibility: hidden; }
+.contact-copy-failed { flex-basis: 100%; order: 9; font-size: var(--step--1); color: var(--muted); }
+
+.contact-form { padding: clamp(1.25rem, 2.6vw, 2.25rem); background: color-mix(in srgb, var(--glass-solid) 74%, transparent); }
+.contact-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.125rem; }
+.contact-label { display: block; margin-bottom: 0.5rem; padding: 0; font-size: var(--step--1); font-weight: 560; line-height: 1.4; }
+.contact-input {
+  display: block; width: 100%; min-height: 3.125rem; padding: 0.6875rem 0.9375rem;
+  border: 1px solid color-mix(in srgb, var(--muted) 72%, transparent); border-radius: var(--r-s);
+  background: color-mix(in srgb, var(--bg) 62%, transparent);
+  transition: border-color var(--t-ui) ease;
+}
+textarea.contact-input { min-height: 9.25rem; resize: vertical; line-height: 1.5; }
+.contact-input:focus-visible { outline-offset: 1px; border-radius: var(--r-s); }
+.contact-input[aria-invalid="true"] { border-color: var(--error); box-shadow: inset 0 0 0 1px var(--error); }
+/* Space for one line is always reserved, so a blur error never moves the button being clicked. */
+.contact-error { min-height: 2rem; padding: 0.3125rem 0 0.6875rem; font-size: 0.875rem; line-height: 1.3; color: var(--error); }
+/* The narrow pair can wrap to two lines, so it reserves two. */
+.contact-pair .contact-error { min-height: 3.3125rem; }
+.contact-error svg { display: inline; margin-right: 0.375rem; vertical-align: -0.14em; }
+
+.contact-topics { min-width: 0; margin: 0 0 1.5rem; padding: 0; border: 0; }
+.contact-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.contact-pill { position: relative; }
+.contact-pill input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.contact-pill span {
+  display: flex; align-items: center; min-height: 2.75rem; padding: 0 1.0625rem;
+  border: 1px solid color-mix(in srgb, var(--muted) 72%, transparent); border-radius: 62.4375rem;
+  font-size: var(--step--1); font-weight: 500;
+  transition: background-color var(--t-ui) ease, color var(--t-ui) ease, border-color var(--t-ui) ease;
+}
+.contact-pill input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.contact-pill input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.contact-submit { display: flex; align-items: center; gap: 0.875rem 1.25rem; }
+.contact-submit .btn { white-space: nowrap; }
+.contact-note { font-size: 0.875rem; line-height: 1.45; color: var(--muted); }
+.contact-after p { margin: 1.375rem 0 0.875rem; padding-top: 1.25rem; border-top: 1px solid var(--line); font-size: var(--step--1); }
+
+@media (max-width: 899.98px) {
+  .contact-page { grid-template-columns: minmax(0, 1fr); }
+  .contact-intro { min-height: 0; }
+  .contact-direct { padding-top: 2rem; }
+  .contact-email { font-size: min(6.6vw, 2.2rem); }
+}
+@media (max-width: 1100px) and (min-width: 900px), (max-width: 560px) {
+  .contact-pair { grid-template-columns: minmax(0, 1fr); }
+  .contact-submit { flex-direction: column; align-items: flex-start; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .contact-email:hover { color: var(--point); }
+  .contact-link:hover { text-decoration-thickness: 2px; }
+  .contact-input:hover:not([aria-invalid="true"]), .contact-pill:hover span { border-color: var(--point); }
+}
+@media (max-width: 379.98px) {
+  .contact-copy { flex-basis: 100%; }
+}

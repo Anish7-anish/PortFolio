@@ -1,51 +1,82 @@
-import React, { useState, useEffect } from "react";
-import Preloader from "../src/components/Pre";
-import Navbar from "./components/Navbar";
-import Home from "./components/Home/Home";
-import About from "./components/About/About";
-import Projects from "./components/Projects/Projects";
-import Footer from "./components/Footer";
-import Resume from "./components/Resume/ResumeNew";
-import Experience from "./components/Experience/Experience";
-import {
-  BrowserRouter as Router,
-  Route,
-  Routes,
-  Navigate
-} from "react-router-dom";
-import ScrollToTop from "./components/ScrollToTop";
-import "./style.css";
-import "./App.css";
+import React, { useEffect, useRef } from "react";
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
+import VectorField from "./field/VectorField";
+import Cursor from "./ui/Cursor";
+import Navbar from "./ui/Navbar";
+import Footer from "./ui/Footer";
+import PageTransition, { usePageTransition } from "./ui/PageTransition";
+import { restingTop, takeRestore } from "./ui/scrollMemory";
+import Home from "./pages/Home";
+import About from "./pages/About";
+import Experience from "./pages/Experience";
+import Resume from "./pages/Resume";
+import Contact from "./pages/Contact";
+import { profile } from "./content";
 
-function App() {
-  const [load, upadateLoad] = useState(true);
+const titles = {
+  "/": `${profile.name}, ${profile.role}`,
+  "/about": `About ${profile.name}`,
+  "/experience": `${profile.name}'s experience`,
+  "/resume": `${profile.name}'s resume`,
+  "/contact": `Contact ${profile.name}`,
+};
 
+let firstPage = true;
+
+function PageShell({ children }) {
+  const { pathname, hash } = useLocation();
+  const main = useRef(null);
   useEffect(() => {
-    const timer = setTimeout(() => {
-      upadateLoad(false);
-    }, 1200);
-
-    return () => clearTimeout(timer);
+    document.title = titles[pathname] || titles["/"];
+    // Move keyboard and screen reader users to the new page, but not on first load.
+    if (!firstPage) main.current.focus({ preventScroll: true });
+    firstPage = false;
+    const target = hash && document.getElementById(hash.slice(1));
+    const back = takeRestore();
+    if (back !== null) window.scrollTo(0, back);
+    else if (target) {
+      window.scrollTo(0, restingTop(target));
+      target.focus({ preventScroll: true });
+    } else window.scrollTo(0, 0);
+    // The shell mounts once per route; hash changes on a page are handled there.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
   return (
-    <Router>
-      <Preloader load={load} />
-      <div className="App" id={load ? "no-scroll" : "scroll"}>
-        <Navbar />
-        <ScrollToTop />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/project" element={<Projects />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/resume" element={<Resume />} />
-          <Route path="*" element={<Navigate to="/"/>} />
-          <Route path="/experience" element={<Experience />} />
-        </Routes>
-        <Footer />
-      </div>
-    </Router>
+    <div className="page">
+      <main id="main" ref={main} tabIndex={-1}>{children}</main>
+      <Footer />
+    </div>
   );
 }
 
-export default App;
+const page = (element) => <PageShell>{element}</PageShell>;
+
+function Shell() {
+  const location = useLocation();
+  const { shown, phase, origin } = usePageTransition(location);
+  return (
+    <>
+      <a className="skip" href="#main">Skip to content</a>
+      <VectorField route={location.pathname} />
+      <Cursor />
+      <Navbar />
+      <Routes location={shown} key={shown.pathname}>
+        <Route path="/" element={page(<Home />)} />
+        <Route path="/about" element={page(<About />)} />
+        <Route path="/experience" element={page(<Experience />)} />
+        <Route path="/resume" element={page(<Resume />)} />
+        <Route path="/contact" element={page(<Contact />)} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+      <PageTransition phase={phase} origin={origin} />
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Shell />
+    </BrowserRouter>
+  );
+}

@@ -1,0 +1,81 @@
+:root {
+  color-scheme: light;
+  --bg: #fbf8f1;
+  --bg-raised: #fffdf8;
+  --ink: #1a1813;
+  --muted: #625b4c;
+  --accent: #2346e0;
+  --on-accent: #ffffff;
+  --point: #565f7d;
+  --line: rgba(72, 58, 24, 0.17);
+  --glass: rgba(255, 255, 255, 0.3);
+  --glass-solid: #fffdf9;
+  --glass-edge: rgba(255, 255, 255, 0.95);
+  --glass-shine: rgba(255, 255, 255, 0.95);
+  --glass-shadow: 0 0 0 1px rgba(72, 58, 24, 0.07), 0 2px 0.375rem -2px rgba(72, 58, 24, 0.08), 0 2.125rem 4rem -2.125rem rgba(92, 70, 28, 0.36);
+  --glass-tint: rgba(150, 180, 255, 0.24);
+  --glass-rim: rgba(84, 104, 170, 0.3);
+  --pane-rib: rgba(110, 140, 225, 0.3);
+  --error: #b3261e;
+  --light-warm: rgba(255, 206, 160, 0.34);
+  --light-cool: rgba(168, 197, 255, 0.5);
+  --field-point: 98, 109, 144;
+  --field-hit: 35, 70, 224;
+  --field-label: 26, 24, 19;
+
+  --font: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
+  --step--1: 0.9375rem;
+  --step-0: 1.0625rem;
+  --step-1: clamp(1.2rem, 1.1rem + 0.5vw, 1.45rem);
+  --step-2: clamp(1.6rem, 1.3rem + 1.1vw, 2.25rem);
+  --step-3: clamp(2.3rem, 1.5rem + 3vw, 4.1rem);
+  --step-4: clamp(3.1rem, min(1.1rem + 7.9vw, 16vh), 8.25rem);
+
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --section: clamp(4.5rem, 11vw, 9.375rem);
+  --nav-h: 5.25rem;
+  --r-s: 0.625rem;
+  --r-m: 1.125rem;
+  --r-l: 1.875rem;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --t-press: 140ms;
+  --t-ui: 220ms;
+  --t-pane: 320ms;
+}
+
+/* Phones on their side: height is scarce, so the chrome and display type give way. */
+@media (max-height: 500px) and (orientation: landscape) {
+  :root {
+    --nav-h: 4.25rem;
+    --section: 3.5rem;
+    --step-3: clamp(1.9rem, 1.2rem + 2.2vw, 2.6rem);
+  }
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #17150f;
+  --bg-raised: #221f17;
+  --ink: #f8f2e4;
+  --muted: #bdb39c;
+  --accent: #9db3ff;
+  --on-accent: #0d1536;
+  --point: #b3bcd8;
+  --line: rgba(248, 236, 206, 0.17);
+  --glass: rgba(255, 246, 224, 0.05);
+  --glass-solid: #242118;
+  --glass-edge: rgba(255, 246, 224, 0.2);
+  --glass-shine: rgba(255, 246, 224, 0.13);
+  --glass-shadow: 0 2.125rem 4rem -2.125rem rgba(0, 0, 0, 0.85);
+  --glass-tint: rgba(130, 160, 255, 0.1);
+  --glass-rim: rgba(0, 0, 0, 0.5);
+  --pane-rib: rgba(130, 160, 255, 0.16);
+  --error: #ffb4a8;
+  --light-warm: rgba(196, 128, 66, 0.2);
+  --light-cool: rgba(74, 104, 200, 0.26);
+  --field-point: 170, 182, 216;
+  --field-hit: 157, 179, 255;
+  --field-label: 248, 242, 228;
+}

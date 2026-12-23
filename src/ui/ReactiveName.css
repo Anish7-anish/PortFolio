@@ -1,0 +1,2 @@
+.name { display: block; width: fit-content; contain: layout; font-size: var(--step-4); line-height: 0.94; font-weight: 380; letter-spacing: -0.06em; cursor: default; }
+.name-line { display: block; height: 0.94em; white-space: nowrap; }

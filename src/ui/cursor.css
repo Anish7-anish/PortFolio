@@ -1,0 +1,10 @@
+.cursor-ring { position: fixed; top: 0; left: 0; z-index: 200; width: 0; height: 0; pointer-events: none; }
+.cursor-ring span {
+  position: absolute; top: -0.9375rem; left: -0.9375rem; width: 1.875rem; height: 1.875rem;
+  border: 1.25px solid var(--point); border-radius: 50%;
+  opacity: 0; transform: scale(0.6);
+  transition: transform var(--t-ui) var(--ease-out), opacity var(--t-ui) ease, border-color var(--t-ui) ease;
+}
+.cursor-ring[data-visible="true"] span { opacity: 0.75; transform: none; }
+.cursor-ring[data-visible="true"][data-over="true"] span { opacity: 1; transform: scale(1.55); border-color: var(--accent); }
+.cursor-ring[data-visible="true"][data-down="true"] span { transform: scale(0.8); transition-duration: var(--t-press); }

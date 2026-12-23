@@ -1,0 +1,62 @@
+.exp-head h1 { max-width: 16ch; }
+.exp-head .lede { margin-top: 1.5rem; }
+.exp-body {
+  display: grid; grid-template-columns: 13.75rem minmax(0, 58ch); gap: clamp(2.5rem, 7vw, 6.5rem);
+  padding-top: clamp(4rem, 9vw, 7.5rem); padding-bottom: var(--section);
+}
+
+/* Timeline: each segment's height follows the months spent there. */
+.exp-nav { position: sticky; top: calc(var(--nav-h) + 1.5rem); align-self: start; max-height: calc(100vh - var(--nav-h) - 3rem); overflow-y: auto; scrollbar-width: none; }
+.exp-nav ol { display: flex; flex-direction: column; gap: 0.375rem; min-height: min(33.75rem, calc(100vh - var(--nav-h) - 3rem)); }
+.exp-nav li { flex: 1 0 3.625rem; display: flex; }
+.exp-nav a { position: relative; flex: 1; display: block; padding: 2px 0.5rem 0.375rem 1.375rem; color: var(--muted); text-decoration: none; transition: color var(--t-ui) ease; }
+.exp-nav a:focus-visible { outline-offset: -2px; }
+.exp-nav a::before, .exp-nav a::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 0.25rem; border-radius: 0.25rem; }
+.exp-nav a::before { background: var(--point); opacity: 0.35; }
+.exp-nav a::after { background: var(--accent); transform: scaleY(0); transform-origin: top; opacity: 0; transition: transform var(--t-pane) var(--ease-out), opacity var(--t-ui) ease; }
+.exp-nav a[aria-current]::after { transform: none; opacity: 1; }
+.exp-nav a[aria-current] { color: var(--ink); }
+.exp-nav-company, .exp-nav-dates { display: block; line-height: 1.35; }
+.exp-nav-company { font-weight: 560; }
+.exp-nav-dates { margin-top: 2px; font-size: var(--step--1); }
+
+.exp-roles { display: grid; gap: clamp(4.5rem, 9vw, 7.5rem); }
+.exp-role { position: relative; scroll-margin-top: calc(var(--nav-h) + 1.5rem); }
+.exp-role:focus { outline: none; }
+.exp-role::after { content: ""; position: absolute; inset: -1.25rem -1.5rem; border: 2px solid var(--accent); border-radius: var(--r-m); pointer-events: none; opacity: 0; transition: opacity 600ms ease; }
+.exp-role[data-found="true"]::after { opacity: 1; transition-duration: var(--t-ui); }
+.exp-role h2 { font-size: clamp(1.8rem, 1.4rem + 1.6vw, 2.7rem); }
+.exp-place { display: flex; flex-wrap: wrap; gap: 0 1.125rem; margin-top: 0.75rem; font-size: var(--step-1); line-height: 1.4; color: var(--muted); }
+.exp-company { color: var(--ink); font-weight: 560; }
+.exp-points { display: grid; gap: 1rem; margin-top: 1.75rem; }
+.exp-points li { position: relative; padding-left: 1.5rem; text-wrap: pretty; overflow-wrap: break-word; }
+.exp-points li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 0.375rem; height: 0.375rem; border-radius: 2px; background: var(--point); }
+.exp-points .is-added { transition: opacity var(--t-ui) var(--ease-out); }
+@starting-style { .exp-points .is-added { opacity: 0; } }
+.exp-toggle { margin-top: 1.5rem; }
+.exp-terms { display: flex; flex-wrap: wrap; gap: 0.375rem 1.375rem; margin-top: 1.75rem; font-size: var(--step--1); color: var(--muted); }
+.exp-terms li { display: flex; align-items: center; gap: 0.5625rem; }
+.exp-terms li::before { content: ""; width: 0.4375rem; height: 0.4375rem; border-radius: 50%; background: var(--point); transition: background-color var(--t-ui) ease; }
+.exp-role[data-active="true"] .exp-terms li::before { background: var(--accent); }
+
+.exp-end { padding-top: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid var(--line); }
+.exp-end p { margin-top: 0.875rem; }
+.exp-end-links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+
+@media (hover: hover) and (pointer: fine) { .exp-nav a:hover { color: var(--ink); } }
+@media (min-width: 861px) {
+  /* The sticky column shows the dates; keep them here for screen readers. */
+  .exp-dates { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (max-width: 860px) {
+  .exp-body { grid-template-columns: minmax(0, 1fr); }
+  .exp-nav { display: none; }
+  .exp-role::after { inset: -1rem -0.75rem; }
+  .exp-dates { flex-basis: 100%; }
+}
+[data-motion="reduced"] .exp-nav a::after { transform: none; transition: opacity var(--t-ui) ease; }
+@media (max-width: 1240px) {
+  /* The field's ribbon runs behind the text here, so the page colour is laid softly between them. */
+  .exp-role, .exp-end { --wash: color-mix(in srgb, var(--bg) 74%, transparent); background: var(--wash); box-shadow: 0 0 1.375rem 1.375rem var(--wash); }
+  .exp-end { box-shadow: 0 1.375rem 1.375rem 0 var(--wash); }
+}
